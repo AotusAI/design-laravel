@@ -1,0 +1,115 @@
+{
+  "id": "laravel",
+  "name": "Laravel (Blade, Livewire, Inertia)",
+  "version": "1.0.0",
+  "tier": 2,
+  "beats": [
+    "html-tailwind",
+    "react-vite",
+    "vue-nuxt"
+  ],
+  "description": "Laravel with Blade components, Livewire or Inertia, and Vite.",
+  "detect": {
+    "files": [
+      "artisan",
+      "resources/views/**/*.blade.php"
+    ],
+    "composer": [
+      "laravel/framework"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "php artisan serve",
+    "url": "http://127.0.0.1:8000",
+    "timeoutSec": 90,
+    "alternatives": [
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start",
+        "url": "http://localhost"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "devtools",
+      "hook": "react-owner"
+    },
+    {
+      "kind": "devtools",
+      "hook": "vue-file"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "resources/views/components/**/*.blade.php",
+      "app/View/Components/**/*.php",
+      "resources/js/Components/**/*.{vue,tsx,jsx}",
+      "app/Livewire/**/*.php"
+    ],
+    "exclude": [],
+    "kind": "blade-component"
+  },
+  "styling": [
+    {
+      "glob": "*.blade.php",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.vue",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "resources/css/app.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "laravel-aotus-source",
+      "description": "Service provider that starts each rendered Blade view with <!-- aotus-src: path:1:1 -->.",
+      "files": [
+        "AotusSourceServiceProvider.php"
+      ],
+      "install": "laravel-provider",
+      "devGuard": "app()->environment(\"local\") and config(\"app.debug\")"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "storage/framework/views/*.php",
+      "public/build/**/*.js"
+    ]
+  },
+  "promote": {
+    "routeFile": "resources/views/{kebab}.blade.php",
+    "indexFile": "resources/views/welcome.blade.php",
+    "componentFile": "resources/views/components/{kebab}.blade.php",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "resources/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "resources/css/fonts.css",
+    "motion": "css",
+    "rules": "Write Blade views that extend the existing layout (or use <x-layout>). Add the route in routes/web.php with Route::view. New components are anonymous Blade components. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/laravel-design/SKILL.md"
+}
